@@ -194,7 +194,7 @@ open(os.path.join(ROOT, 'services', 'index.html'), 'w').write(services())
 def claim():
     url = f"{SITE}/claim/"
     title = "Claim 1 Free Service | Unplanned & Co."
-    desc = "Pick 1 free service for your package: referral program, past-customer comeback, review requests or a Google Business Profile tune-up. Held 48 hours."
+    desc = "Pick 1 free service for your package: a website redesign, referral program, past-customer comeback or review request system. Held 48 hours."
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Claim 1 free service", "url": url}
     h = HEAD.format(title=E(title), desc=E(desc), url=url, ld=json.dumps(ld)).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"')
     return h + open(os.path.join(ROOT, 'areas', 'claim_body.html')).read() + FOOT

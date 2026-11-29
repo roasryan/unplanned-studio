@@ -2,10 +2,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF9F6">
 <title>Claim 1 Free Service | Unplanned &amp; Co.</title>
-<meta name="description" content="Pick 1 free service for your package: referral program, past-customer comeback, review requests or a Google Business Profile tune-up. Held 48 hours.">
+<meta name="description" content="Pick 1 free service for your package: a website redesign, referral program, past-customer comeback or review request system. Held 48 hours.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://unplannedco.com/claim/">
-<meta property="og:title" content="Claim 1 Free Service | Unplanned &amp; Co."><meta property="og:description" content="Pick 1 free service for your package: referral program, past-customer comeback, review requests or a Google Business Profile tune-up. Held 48 hours."><meta property="og:type" content="website"><meta property="og:url" content="https://unplannedco.com/claim/"><meta property="og:image" content="https://unplannedco.com/img/og-home.jpg">
+<meta property="og:title" content="Claim 1 Free Service | Unplanned &amp; Co."><meta property="og:description" content="Pick 1 free service for your package: a website redesign, referral program, past-customer comeback or review request system. Held 48 hours."><meta property="og:type" content="website"><meta property="og:url" content="https://unplannedco.com/claim/"><meta property="og:image" content="https://unplannedco.com/img/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Anton&display=swap">
 <link rel="stylesheet" href="/areas/area.css">
@@ -68,6 +68,11 @@ main.wrap{max-width:980px}
   <p class="sub">Free if we work together. Mention it on your audit call. One per company.</p>
 </section>
 <div class="cl-grid" id="pick" role="radiogroup" aria-label="Free services">
+  <button type="button" class="cl-card" role="radio" aria-checked="false" data-svc="Website redesign">
+    <span class="cl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9" cy="6.5" r=".6" fill="currentColor"/><path d="M7 13h6M7 16h10"/></svg></span>
+    <b>Website redesign</b><em>$1,000 value</em>
+    <span class="cl-d">Your new site built from your trade&#39;s demo, with online booking.</span>
+    <span class="cl-btn">Include in my package</span></button>
   <button type="button" class="cl-card" role="radio" aria-checked="false" data-svc="Referral program">
     <span class="cl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c.2-2.3 1.4-4 3.5-4 1.9 0 3 1.3 3 4"/></svg></span>
     <b>Referral program</b><em>$900 value</em>
@@ -83,11 +88,6 @@ main.wrap{max-width:980px}
     <b>Review request system</b><em>$400 value</em>
     <span class="cl-d">A review request after every job, so 5-star reviews come in without asking by hand.</span>
     <span class="cl-btn">Include in my package</span></button>
-  <button type="button" class="cl-card" role="radio" aria-checked="false" data-svc="Google Business Profile tune-up">
-    <span class="cl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-    <b>Google Business Profile tune-up</b><em>$400 value</em>
-    <span class="cl-d">Services, hours, photos and categories set up so you show up better in Maps.</span>
-    <span class="cl-btn">Include in my package</span></button>
 </div>
 <dialog class="msg" id="msgDlg" aria-labelledby="msgH"><form id="msgF" novalidate>
   <div class="mh"><h2 id="msgH" tabindex="-1">Message Ryan</h2><button type="button" class="mx" id="msgX" aria-label="Close">&times;</button></div>
@@ -95,7 +95,7 @@ main.wrap{max-width:980px}
   <label>Your name<input id="mName" autocomplete="name"></label>
   <label>Mobile number<input id="mMobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0100"></label>
   <label>Email<input id="mEmail" type="email" autocomplete="email"></label>
-  <label>Which free service did you want?<select id="mSvc"><option>Referral program</option><option>Past-customer comeback</option><option>Review request system</option><option>Google Business Profile tune-up</option><option>Not sure yet</option></select></label>
+  <label>Which free service did you want?<select id="mSvc"><option>Website redesign</option><option>Referral program</option><option>Past-customer comeback</option><option>Review request system</option><option>Not sure yet</option></select></label>
   <label>Anything I should know? <span style="font-weight:500;color:var(--soft)">(optional)</span><textarea id="mNote" placeholder="Your business, your trade, best time to reach you…"></textarea></label>
   <p class="merr" id="mErr" role="alert" hidden></p>
   <button type="submit" class="send" id="mSend">Write my message</button>
