@@ -552,6 +552,50 @@ body{background:#fff}
 .fs-foot p{margin:0;font:500 16px/1.55 var(--body);color:#55585F}.fs-foot .fs-k{margin-bottom:8px}
 .fs-btn{min-height:62px;padding:0 34px;border:0;border-radius:16px;font:800 19px var(--body);cursor:pointer}
 @media(max-width:900px){.fs{padding:60px 0 54px}.fs-grid,.fs-foot{grid-template-columns:1fr}.fs-card,.fs-rcpt{padding:20px}.fs-btn{width:100%}}
+
+/* v5 (Dec 8): centered hero, phone moved to its own section, full nav bar */
+.lp-hero.hc{padding:0}
+.hc-in{min-height:calc(100svh - 68px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:40px;padding-bottom:56px}
+.hc .lp-pill{margin:0 0 22px}
+.hc .lp-h1{font-size:clamp(46px,7.4vw,104px);max-width:1100px}
+.hc .lp-h1 span{font-size:.5em;margin-top:.35em}
+.hc-cta{flex-direction:row!important;justify-content:center;align-items:center!important;max-width:none!important;margin-top:38px!important;gap:12px!important}
+.hc-cta .lp-btn,.hc-cta .lp-claim{width:auto!important;min-width:250px}
+.hc-facts{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font:500 15px var(--body);color:#55585F}
+.hc-facts b{color:#0B0B0C;font-weight:800;margin-right:4px}
+.hc .lp-all{margin-top:22px}
+.ps{padding:84px 0;background:#F6F6F3;border-top:1px solid #E7E6E1}
+.ps-in{display:grid;grid-template-columns:1fr .8fr;gap:48px;align-items:center}
+.ps-copy p{font:500 18px/1.55 var(--body);color:#55585F;max-width:520px;margin:0 0 22px}
+.ps .lp-h2{margin-bottom:18px}.ps .lp-h2 span{display:block;color:#0E9F6E}
+.ps .lp-shot{justify-self:center}
+.nav-links{display:none}
+@media(min-width:1001px){
+ .nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+ .nav-links a{padding:8px 12px;border-radius:10px;font:600 15px var(--body);color:#3A3C41;text-decoration:none}
+ .nav-links a:hover{background:#F3F4F1;color:#0B0B0C}
+ .top .nav-menu{display:none}
+ .nav-links~.btn{margin-left:10px!important}
+}
+@media(max-width:900px){
+ .hc-in{min-height:calc(100svh - 64px);padding-top:20px;padding-bottom:40px}
+ .hc .lp-h1{font-size:clamp(40px,11.5vw,60px)}
+ .hc-cta{flex-direction:column!important;align-items:stretch!important;width:100%;max-width:420px!important}
+ .hc-cta .lp-btn,.hc-cta .lp-claim{width:100%!important;min-width:0}
+ .hc-facts{gap:8px 16px;font-size:14px}
+ .ps{padding:56px 0}.ps-in{grid-template-columns:1fr;gap:28px}
+}
+
+.pop5{position:fixed;right:24px;bottom:24px;z-index:70;width:min(380px,calc(100vw - 32px));background:#fff;border:1px solid #E7E6E1;border-radius:22px;padding:22px 22px 18px;box-shadow:0 30px 80px -20px rgba(11,11,12,.35);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s}
+.pop5.on{opacity:1;transform:none}
+.pop5 .fs-eye{margin:0 0 12px}
+.pop5 b{display:block;font:800 21px/1.2 var(--display);color:#0B0B0C;margin:0 30px 8px 0}
+.pop5 p{margin:0 0 16px;font:500 15px/1.5 var(--body);color:#55585F}
+.pop5 .lp-btn{width:100%;min-height:54px;font-size:17px;background:#0B0B0C;color:#fff;box-shadow:none}
+.pop5-more{display:block;text-align:center;margin-top:10px;font:600 14px var(--body);color:#55585F;text-decoration:underline;text-underline-offset:3px}
+.pop5-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:10px;background:#F3F4F1;font-size:22px;line-height:1;cursor:pointer;color:#0B0B0C}
+body:has(dialog[open]) .pop5{display:none}
+@media(max-width:900px){.pop5{left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:auto;padding:18px 18px 14px}.pop5 b{font-size:19px}.hc-in>*{order:0!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Unplanned & Co.", "url": "https://unplannedco.com/", "description": "Growth partner for Houston home service companies: fast lead response, online booking, follow-up and lead tracking, with a setup-fee-back guarantee.", "areaServed": [{"@type": "City", "name": "Houston, TX"}, {"@type": "City", "name": "Katy, TX"}, {"@type": "City", "name": "Sugar Land, TX"}, {"@type": "City", "name": "The Woodlands, TX"}, {"@type": "City", "name": "Cypress, TX"}, {"@type": "City", "name": "Pearland, TX"}, {"@type": "City", "name": "Spring, TX"}, {"@type": "City", "name": "League City, TX"}, {"@type": "City", "name": "Conroe, TX"}, {"@type": "City", "name": "Pasadena, TX"}, {"@type": "City", "name": "Humble, TX"}]}</script>
 <meta name="facebook-domain-verification" content="5otbl9z5dt8py9v1zjsnpwu7d1vvd3">
@@ -567,7 +611,8 @@ window.tk=function(ev,p){try{if(window.gtag)gtag('event',ev,p||{})}catch(e){}};
 <header class="top" id="hdr">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Unplanned &amp; Co., top of page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#0B0B0C"/><path d="M10.5 10v7.5a5.5 5.5 0 0 0 11 0V10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg><span class="wm">Unplanned <i class="amp">&amp;</i> Co.</span></a>
-    <details class="nav-menu"><summary>Services <span aria-hidden="true">▾</span></summary><div class="nav-pop">
+    <nav class="nav-links" aria-label="Main"><a href="#founding">Founding spot</a><a href="/services/">Services</a><a href="https://catalog.unplannedco.com/" target="_blank" rel="noopener">Demos</a><a href="#work">How it works</a><a href="/areas/">Areas</a><a href="#faq">FAQ</a></nav>
+    <details class="nav-menu"><summary>Menu <span aria-hidden="true">▾</span></summary><div class="nav-pop">
 <a href="/services/"><b>All services</b><span>Everything I can set up and run for you</span></a>
 <a href="/services/#now"><b>Start right now (free)</b><span>Audit, growth plan for your trade, demo sites</span></a>
 <a href="/#founding"><b>Founding spot: $0 setup</b><span>I build it. You only pay for your tools, at cost.</span></a><a href="/#demo"><b>Free 15-minute Growth Audit</b><span>Apply in about 2 minutes</span></a>
@@ -580,24 +625,17 @@ window.tk=function(ev,p){try{if(window.gtag)gtag('event',ev,p||{})}catch(e){}};
 </header>
 
 <main id="top">
-  <section class="lp-hero">
-    <div class="wrap lp-grid">
-      <div class="lp-copy">
-        <p class="lp-pill">For business owners doing $150K+</p>
-        <h1 class="lp-h1">Find the jobs hiding in your business. <span>Then I fix it and run it with you.</span></h1>
-        <div class="lp-cta" id="demo">
-          <button type="button" class="lp-btn" data-apply id="heroApply">Apply now</button>
-          <a class="lp-claim" href="#founding" id="heroFound">Founding spot: $0 setup <span aria-hidden="true">↓</span></a>
-          <a class="lp-all" href="/services/">View all services</a>
-        </div>
-        <div class="vsl" id="vsl" data-src="" hidden><div class="ph" id="vslPh"></div></div>
+  <section class="lp-hero hc">
+    <div class="wrap hc-in">
+      <p class="lp-pill">For business owners doing $150K+</p>
+      <h1 class="lp-h1">Find the jobs hiding in your business. <span>Then I fix it and run it with you.</span></h1>
+      <div class="lp-cta hc-cta" id="demo">
+        <button type="button" class="lp-btn" data-apply id="heroApply">Apply now</button>
+        <a class="lp-claim" href="#founding" id="heroFound">Founding spot: $0 setup <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="lp-shot" aria-label="Demo booking screen on a phone">
-        <div class="lp-phone"><img src="img/m-booking-fdn.webp" width="640" height="1386" alt="Free foundation check booking calendar on a phone" fetchpriority="high"></div>
-        <div class="lp-n n1"><i style="background:#2F8A5B">&#10003;</i><div><b>New job booked</b><span>Free foundation check · Katy · 8:00 AM</span></div></div>
-        <div class="lp-n n2"><i style="background:#2563EB">&#9990;</i><div><b>Missed call → text sent</b><span>in under 60 seconds</span></div></div>
-        <p class="lp-cap">Demo screens. Names and times are samples.</p>
-      </div>
+      <ul class="hc-facts" aria-label="The short version"><li><b>$0</b> setup fee</li><li><b>21 days</b> to go live</li><li><b>100%</b> of the accounts in your name</li></ul>
+      <a class="lp-all" href="/services/">View all services</a>
+      <div class="vsl" id="vsl" data-src="" hidden><div class="ph" id="vslPh"></div></div>
     </div>
   </section>
 
@@ -639,6 +677,23 @@ window.tk=function(ev,p){try{if(window.gtag)gtag('event',ev,p||{})}catch(e){}};
         <div><p class="fs-k">Why no setup fee?</p><p>I'm building my Houston case studies right now. You get the build, I get the proof. Once the case studies are done, the setup fee comes back.</p></div>
       </div>
       <button type="button" class="lp-btn fs-btn" data-apply>Apply for a founding spot</button>
+    </div>
+  </section>
+
+  <section class="ps" aria-labelledby="psH">
+    <div class="wrap ps-in">
+      <div class="ps-copy">
+        <p class="fs-k">What your customers see</p>
+        <h2 id="psH" class="lp-h2">They pick a time. <span>You get the job.</span></h2>
+        <p>No phone tag. No 11-field form. A homeowner finds you at 9 PM, picks a time on their phone, and you get the alert. Miss a call? They get a text back in under a minute.</p>
+        <a class="tryb" href="https://catalog.unplannedco.com/" target="_blank" rel="noopener">Try a demo for your trade →</a>
+      </div>
+      <div class="lp-shot" aria-label="Demo booking screen on a phone">
+        <div class="lp-phone"><img src="img/m-booking-fdn.webp" width="640" height="1386" alt="Free foundation check booking calendar on a phone" fetchpriority="high"></div>
+        <div class="lp-n n1"><i style="background:#2F8A5B">&#10003;</i><div><b>New job booked</b><span>Free foundation check · Katy · 8:00 AM</span></div></div>
+        <div class="lp-n n2"><i style="background:#2563EB">&#9990;</i><div><b>Missed call → text sent</b><span>in under 60 seconds</span></div></div>
+        <p class="lp-cap">Demo screens. Names and times are samples.</p>
+      </div>
     </div>
   </section>
 
@@ -820,6 +875,19 @@ window.tk=function(ev,p){try{if(window.gtag)gtag('event',ev,p||{})}catch(e){}};
 <div class="mbar" id="mbar" aria-label="Quick actions"><button type="button" class="mbar-a" data-apply>Apply now</button><a class="mbar-c" href="#founding"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>$0 setup</span></a></div>
 <script>(function(){var bar=document.getElementById('mbar'),cta=document.getElementById('demo');if(!bar||!cta||!('IntersectionObserver' in window))return;new IntersectionObserver(function(es){bar.classList.toggle('on',!es[0].isIntersecting)},{threshold:0}).observe(cta)})();</script>
 
+<div class="pop5" id="pop5" role="dialog" aria-modal="false" aria-labelledby="pop5H" hidden>
+  <button type="button" class="pop5-x" id="pop5X" aria-label="Close">&times;</button>
+  <p class="fs-eye">Founding spot · $0 setup</p>
+  <b id="pop5H">Get the whole system built. Pay $0 to set it up.</b>
+  <p>You only pay for your tools, at cost, in your name. You see every price before you buy anything.</p>
+  <button type="button" class="lp-btn" data-apply id="pop5Go">Apply in 2 minutes</button>
+  <a href="#founding" class="pop5-more" id="pop5More">See what's included</a>
+</div>
+<script>(function(){var p=document.getElementById('pop5');if(!p)return;var K='uc_pop5';function seen(){try{return localStorage.getItem(K)}catch(e){return null}}function mark(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}}
+function close(){p.classList.remove('on');setTimeout(function(){p.hidden=true},250);mark()}
+if(seen())return;setTimeout(function(){var d=document.getElementById('applyDlg');if(seen()||(d&&d.open))return;p.hidden=false;requestAnimationFrame(function(){p.classList.add('on')});mark()},5000);
+document.getElementById('pop5X').addEventListener('click',close);document.getElementById('pop5Go').addEventListener('click',close);document.getElementById('pop5More').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close()})})();</script>
 <dialog class="apply" id="applyDlg" aria-labelledby="applyH">
   <div class="apply-h"><b id="applyH" tabindex="-1">Founding spot application</b><span class="apply-t" id="applyT" hidden></span><span class="apply-tag">$0 setup</span><button type="button" class="apply-x" id="applyX" aria-label="Close">&times;</button></div>
   <form class="card" id="lf" novalidate>
