@@ -64,7 +64,7 @@ E = html.escape
 
 HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="#FFFFFF">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
@@ -74,7 +74,7 @@ HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="/areas/area.css">
 <script type="application/ld+json">{ld}</script>
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#15171C"/><path d="M10.5 10v7.5a5.5 5.5 0 0 0 11 0V10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>Unplanned &amp; Co.</a><details class="nav-menu"><summary>Services <span aria-hidden="true">▾</span></summary><div class="nav-pop"><a href="/services/"><b>All services</b><span>Everything I can set up and run for you</span></a><a href="/services/#now"><b>Start right now (free)</b><span>Audit, growth plan for your trade, demo sites</span></a><a href="/claim/"><b>Claim 1 free service</b><span>Held for you for 48 hours</span></a><a href="/#demo"><b>Free 15-minute Growth Audit</b><span>Apply in about 2 minutes</span></a><a href="https://catalog.unplannedco.com/" target="_blank" rel="noopener"><b>Demo sites</b><span>Try one built for your trade</span></a><a href="/areas/"><b>Areas we serve</b><span>Houston and nearby cities</span></a><a href="/#faq"><b>Questions owners ask</b><span>Cost, contracts, guarantees</span></a></div></details><a class="btn" href="/#demo">Apply now</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#15171C"/><path d="M10.5 10v7.5a5.5 5.5 0 0 0 11 0V10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>Unplanned &amp; Co.</a><details class="nav-menu"><summary>Services <span aria-hidden="true">▾</span></summary><div class="nav-pop"><a href="/services/"><b>All services</b><span>Everything I can set up and run for you</span></a><a href="/services/#now"><b>Start right now (free)</b><span>Audit, growth plan for your trade, demo sites</span></a><a href="/#founding"><b>Founding spot: $0 setup</b><span>I build it. You only pay for your tools, at cost.</span></a><a href="/#demo"><b>Free 15-minute Growth Audit</b><span>Apply in about 2 minutes</span></a><a href="https://catalog.unplannedco.com/" target="_blank" rel="noopener"><b>Demo sites</b><span>Try one built for your trade</span></a><a href="/areas/"><b>Areas we serve</b><span>Houston and nearby cities</span></a><a href="/#faq"><b>Questions owners ask</b><span>Cost, contracts, guarantees</span></a></div></details><a class="btn" href="/#demo">Apply now</a></div></header>
 <main class="wrap">
 '''
 FOOT = '''</main>
@@ -85,7 +85,7 @@ FOOT = '''</main>
 def page(a):
     url = f"{SITE}/areas/{a['slug']}/"
     title = f"Home Service Marketing in {a['name']}, TX | Unplanned & Co."
-    desc = f"Home service marketing in {a['name']}, TX: more booked jobs from the leads you already get. Free 15-minute Growth Audit. Setup fee back if we miss the target."
+    desc = f"Home service marketing in {a['name']}, TX: more booked jobs from the leads you already get. Founding spots: $0 setup fee, you only pay for your tools at cost."
     q, ans = a['faq']
     ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Unplanned & Co.", "url": SITE + "/",
            "description": f"Growth partner for home service companies in {a['name']}, TX: fast lead response, online booking, follow-up and lead tracking.",
@@ -107,9 +107,9 @@ def page(a):
 <section><h2>Home service work in {E(a['name'])}</h2><p>{E(a['intro'])}</p><p>I work with {E(a['trades'])} companies here and across {E(a['county'])}.</p></section>
 <section class="moment"><h2>Where {E(a['name'])} jobs slip away</h2><p>{E(a['leak'])}</p></section>
 <section><h2>What I set up in {E(a['name'])}</h2><p>{E(a['fix'])}</p>
-<p class="guar">We set a booked-appointment target for your first 60 days. Miss it and your setup fee comes back, in writing, as long as your team answers new leads within an hour.</p></section>
+<p class="guar">Founding spots have no setup fee. You only pay for the tools it runs on, at cost, in your name, with a written list of every price before you buy anything. <a href="/#founding">See the founding spot</a></p></section>
 <section class="faq"><h2>Question from {E(a['name'])} owners</h2><details open><summary>{E(q)}</summary><p>{E(ans)}</p></details></section>
-<section class="cta"><h2>Get your free 15-minute Growth Audit.</h2><p>You keep the plan either way. Under $150K a year? Still apply and I'll email you a growth plan for your trade.</p><a class="btn big" href="/">Apply now</a></section>
+<section class="cta"><h2>Apply for a founding spot: $0 setup.</h2><p>Start with a free 15-minute Growth Audit. You keep the plan either way. Under $150K a year? Still apply and I'll email you a growth plan for your trade.</p><a class="btn big" href="/">Apply now</a></section>
 <p class="near">Also serving: {near} · <a href="/areas/">All areas</a></p>
 '''
     return HEAD.format(title=E(title), desc=E(desc), url=url, ld=json.dumps(ld)) + body + FOOT
@@ -179,7 +179,7 @@ def services():
       '<section class="hero"><p class="pill">Houston home service companies</p><h1>Services.</h1>\n'
       '<p class="sub">Everything I can set up and run for you. Your plan is custom built from your audit, so not every service goes in every plan. See something you want? Mention it on your call and I\'ll tell you if it fits.</p></section>\n'
       '<section id="now"><h2>Start right now (free)</h2>\n<ul class="grid">\n'
-      '<li><a href="/claim/"><b>Claim 1 free service</b><span>Referral program, past-customer comeback, review requests or a Google profile tune-up. Held 48 hours, free if we work together.</span></a></li>\n'
+      '<li><a href="/#founding"><b>Founding spot: $0 setup</b><span>I build the whole system with no setup fee. You only pay for your tools, at cost, with every price in writing first.</span></a></li>\n'
       '<li><a href="/#demo"><b>Free 15-minute Growth Audit</b><span>Apply in about 2 minutes, pick your call time right after. Keep the plan either way.</span></a></li>\n'
       '<li><a href="https://catalog.unplannedco.com/" target="_blank" rel="noopener"><b>Try a demo site</b><span>Book a visit on a working site built for your trade.</span></a></li>\n'
       '<li><a href="/areas/"><b>Areas we serve</b><span>See what this looks like in your part of Houston.</span></a></li>\n</ul>\n'
@@ -191,16 +191,17 @@ def services():
 os.makedirs(os.path.join(ROOT, 'services'), exist_ok=True)
 open(os.path.join(ROOT, 'services', 'index.html'), 'w').write(services())
 
-def claim():
-    url = f"{SITE}/claim/"
-    title = "Claim 1 Free Service | Unplanned & Co."
-    desc = "Pick 1 free service for your package: a website redesign, referral program, past-customer comeback or review request system. Held 48 hours."
-    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Claim 1 free service", "url": url}
-    h = HEAD.format(title=E(title), desc=E(desc), url=url, ld=json.dumps(ld)).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"')
-    return h + open(os.path.join(ROOT, 'areas', 'claim_body.html')).read() + FOOT
-
-os.makedirs(os.path.join(ROOT, 'claim'), exist_ok=True)
-open(os.path.join(ROOT, 'claim', 'index.html'), 'w').write(claim())
+REDIRECT = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Founding spot · Unplanned &amp; Co.</title>
+<link rel="canonical" href="https://unplannedco.com/"><meta http-equiv="refresh" content="0; url=/#founding">
+<script>location.replace('/#founding')</script></head><body style="font:16px system-ui;padding:24px">
+<p><a href="/#founding">See the founding spot ($0 setup) on unplannedco.com</a></p></body></html>
+"""
+# Dec 8: the free-service offer is retired. /claim/, /founding/ and /founding.html all point to the founding spot.
+for d in ('claim', 'founding'):
+    os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+    open(os.path.join(ROOT, d, 'index.html'), 'w').write(REDIRECT)
+open(os.path.join(ROOT, 'founding.html'), 'w').write(REDIRECT)
 
 for a in AREAS:
     d = os.path.join(ROOT, 'areas', a['slug']); os.makedirs(d, exist_ok=True)
