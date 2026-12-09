@@ -74,7 +74,7 @@ HEAD = '''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="/areas/area.css">
 <script type="application/ld+json">{ld}</script>
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#15171C"/><path d="M10.5 10v7.5a5.5 5.5 0 0 0 11 0V10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>Unplanned &amp; Co.</a><nav class="nav-links" aria-label="Main"><a href="/#founding">Founding spot</a><a href="/services/">Services</a><a href="https://catalog.unplannedco.com/" target="_blank" rel="noopener">Demos</a><a href="/#work">How it works</a><a href="/areas/">Areas</a><a href="/#faq">FAQ</a></nav><details class="nav-menu"><summary>Menu <span aria-hidden="true">▾</span></summary><div class="nav-pop"><a href="/services/"><b>All services</b><span>Everything I can set up and run for you</span></a><a href="/services/#now"><b>Start right now (free)</b><span>Audit, growth plan for your trade, demo sites</span></a><a href="/#founding"><b>Founding spot: $0 setup</b><span>I build it. You only pay for your tools, at cost.</span></a><a href="/#demo"><b>Free 15-minute Growth Audit</b><span>Apply in about 2 minutes</span></a><a href="https://catalog.unplannedco.com/" target="_blank" rel="noopener"><b>Demo sites</b><span>Try one built for your trade</span></a><a href="/areas/"><b>Areas we serve</b><span>Houston and nearby cities</span></a><a href="/#faq"><b>Questions owners ask</b><span>Cost, contracts, guarantees</span></a></div></details><a class="btn" href="/#demo">Apply now</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#15171C"/><path d="M10.5 10v7.5a5.5 5.5 0 0 0 11 0V10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>Unplanned &amp; Co.</a><nav class="nav-links" aria-label="Main"><a href="/#founding">Founding spot</a><a href="/services/">Services</a><a href="https://catalog.unplannedco.com/" target="_blank" rel="noopener">Demos</a><a href="/#work">How it works</a><a href="/areas/">Areas</a><a href="/#faq">FAQ</a></nav><details class="nav-menu"><summary>Menu <span aria-hidden="true">▾</span></summary><div class="nav-pop"><a href="/services/"><b>All services</b><span>Everything I can set up and run for you</span></a><a href="/services/#now"><b>Start right now (free)</b><span>Audit, growth plan for your trade, demo sites</span></a><a href="/#founding"><b>Founding spot: $0 setup</b><span>3 spots left. I build it free. You cover the tools.</span></a><a href="/#demo"><b>Free 15-minute Growth Audit</b><span>Apply in about 2 minutes</span></a><a href="https://catalog.unplannedco.com/" target="_blank" rel="noopener"><b>Demo sites</b><span>Try one built for your trade</span></a><a href="/areas/"><b>Areas we serve</b><span>Houston and nearby cities</span></a><a href="/#faq"><b>Questions owners ask</b><span>Cost, contracts, guarantees</span></a></div></details><a class="btn" href="/#demo">Apply now</a></div></header>
 <main class="wrap">
 '''
 FOOT = '''</main>
@@ -85,7 +85,7 @@ FOOT = '''</main>
 def page(a):
     url = f"{SITE}/areas/{a['slug']}/"
     title = f"Home Service Marketing in {a['name']}, TX | Unplanned & Co."
-    desc = f"Home service marketing in {a['name']}, TX: more booked jobs from the leads you already get. Founding spots: $0 setup fee, you only pay for your tools at cost."
+    desc = f"Home service marketing in {a['name']}, TX: more booked jobs from the leads you already get. Founding spots: $0 setup fee. You only cover the tools it runs on."
     q, ans = a['faq']
     ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Unplanned & Co.", "url": SITE + "/",
            "description": f"Growth partner for home service companies in {a['name']}, TX: fast lead response, online booking, follow-up and lead tracking.",
@@ -107,7 +107,7 @@ def page(a):
 <section><h2>Home service work in {E(a['name'])}</h2><p>{E(a['intro'])}</p><p>I work with {E(a['trades'])} companies here and across {E(a['county'])}.</p></section>
 <section class="moment"><h2>Where {E(a['name'])} jobs slip away</h2><p>{E(a['leak'])}</p></section>
 <section><h2>What I set up in {E(a['name'])}</h2><p>{E(a['fix'])}</p>
-<p class="guar">Founding spots have no setup fee. You only pay for the tools it runs on, at cost, in your name, with a written list of every price before you buy anything. <a href="/#founding">See the founding spot</a></p></section>
+<p class="guar">Founding spots have no setup fee. The catch: you cover the tools it runs on, with every price in writing before you pay for anything. 3 spots left. <a href="/#founding">See the founding spot</a></p></section>
 <section class="faq"><h2>Question from {E(a['name'])} owners</h2><details open><summary>{E(q)}</summary><p>{E(ans)}</p></details></section>
 <section class="cta"><h2>Apply for a founding spot: $0 setup.</h2><p>Start with a free 15-minute Growth Audit. You keep the plan either way. Under $150K a year? Still apply and I'll email you a growth plan for your trade.</p><a class="btn big" href="/">Apply now</a></section>
 <p class="near">Also serving: {near} · <a href="/areas/">All areas</a></p>
@@ -160,7 +160,7 @@ SERVICES = [
  ("Know what's working", [
   ("Tracking on every lead", "Meta and Google tracking, so each lead ties back to the ad or search it came from."),
   ("One simple monthly report", "Cost per lead, close rate and booked jobs by source."),
-  ("You own it all", "Domain, site, ad accounts and customer list stay yours."),
+  ("Nothing held hostage", "Your domain, customer list and data stay yours."),
  ]),
 ]
 PLANS = [("roofing","Roofing"),("hvac","HVAC"),("plumbing","Plumbing"),("foundation","Foundation"),("remodeling","Remodeling"),("pools","Pools"),("fencing-concrete","Fencing / concrete"),("electrical","Electrical"),("landscaping","Landscaping"),("med-spa","Med spa"),("other","Other trades")]
@@ -179,7 +179,7 @@ def services():
       '<section class="hero"><p class="pill">Houston home service companies</p><h1>Services.</h1>\n'
       '<p class="sub">Everything I can set up and run for you. Your plan is custom built from your audit, so not every service goes in every plan. See something you want? Mention it on your call and I\'ll tell you if it fits.</p></section>\n'
       '<section id="now"><h2>Start right now (free)</h2>\n<ul class="grid">\n'
-      '<li><a href="/#founding"><b>Founding spot: $0 setup</b><span>I build the whole system with no setup fee. You only pay for your tools, at cost, with every price in writing first.</span></a></li>\n'
+      '<li><a href="/#founding"><b>Founding spot: $0 setup</b><span>3 spots left. I build the whole system with no setup fee. The catch: you cover the tools it runs on.</span></a></li>\n'
       '<li><a href="/#demo"><b>Free 15-minute Growth Audit</b><span>Apply in about 2 minutes, pick your call time right after. Keep the plan either way.</span></a></li>\n'
       '<li><a href="https://catalog.unplannedco.com/" target="_blank" rel="noopener"><b>Try a demo site</b><span>Book a visit on a working site built for your trade.</span></a></li>\n'
       '<li><a href="/areas/"><b>Areas we serve</b><span>See what this looks like in your part of Houston.</span></a></li>\n</ul>\n'
